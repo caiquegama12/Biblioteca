@@ -1,7 +1,7 @@
 package org.example.model;
 
 import javax.persistence.*;
-
+import java.io.Serializable;
 @Entity
 @Table(name = "Usuarios")
 public class Usuario {

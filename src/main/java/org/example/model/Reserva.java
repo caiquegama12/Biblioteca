@@ -2,6 +2,7 @@ package org.example.model;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.io.Serializable;
 @Entity
 @Table(name = "Reservas")
 public class Reserva{
@@ -10,7 +11,11 @@ public class Reserva{
     private int Id;
     private String Status;
     private LocalDate DataReserva;
+    @ManyToOne
+    @JoinColumn(name = "Usuario-id")
     private Usuario Usuarios;
+    @ManyToOne
+    @JoinColumn(name = "Livro-id")
     private Livro Livros;
 
     public Reserva() {}

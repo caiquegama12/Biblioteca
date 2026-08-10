@@ -3,6 +3,7 @@ package org.example.model;
 import javax.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.io.Serializable;
 import java.util.List;
 @Entity
 @Table(name =  "Emprestimos")
@@ -12,7 +13,11 @@ public class Emprestimo {
     private Long Id;
     private LocalDate DataRetirada;
     private LocalDate DataDevolucao;
+    @ManyToOne
+    @JoinColumn(name = "Usuario-id")
     private Usuario usuario;
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "Emprestimo-id")
     private List<ItemEmprestimo> itens = new ArrayList<>();
 
     public Emprestimo() {

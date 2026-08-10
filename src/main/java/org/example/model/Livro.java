@@ -1,10 +1,11 @@
 package org.example.model;
 
 import javax.persistence.*;
+import java.io.Serializable;
 
 @Entity
 @Table(name = "Livros")
-public class Livro implements Buscavel{
+public class Livro implements Buscavel, Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
